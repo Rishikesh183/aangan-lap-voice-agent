@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+recordings/
+submission/
+Aangan_LAP_submission.zip
+
+# Local only: assignment brief and working spec
+claude.md
+CLAUDE.md
+*.pdf

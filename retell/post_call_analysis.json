@@ -1,0 +1,123 @@
+[
+  {
+    "type": "enum",
+    "name": "outcome",
+    "description": "Final outcome of the call. Decide in this order: (1) Did the named customer ever confirm they were on the line? If NO (wife, family member, colleague or anyone else answered) → WRONG_PERSON, even if that person gave a time to call back. Example: wife says 'woh office gaye hain, shaam saat baje ke baad aa jayenge' → WRONG_PERSON, not CALLBACK. (2) If the customer themselves asked to be called later → CALLBACK. QUALIFIED only if all seven eligibility answers were captured and passing. INCOMPLETE if the call dropped or ended without any closing.",
+    "choices": [
+      "QUALIFIED",
+      "DISQUALIFIED",
+      "TRANSFER",
+      "CALLBACK",
+      "WRONG_PERSON",
+      "OPT_OUT",
+      "INCOMPLETE"
+    ]
+  },
+  {
+    "type": "string",
+    "name": "disqualify_reason",
+    "description": "If outcome is DISQUALIFIED: which rule failed (agricultural property, not an owner, no original documents, amount above 75 lakh declined, cash income, tenure outside 3 to 15 years insisted). Empty otherwise. If outcome is TRANSFER, give the trigger (existing loan on property, EMI reduction, balance transfer, documents with bank).",
+    "examples": [
+      "agricultural property",
+      "income in cash",
+      "only photocopies of documents",
+      "existing loan on property (transfer)"
+    ]
+  },
+  {
+    "type": "enum",
+    "name": "property_type",
+    "description": "Property type the customer will pledge.",
+    "choices": [
+      "Residential",
+      "Commercial",
+      "Industrial",
+      "Agricultural",
+      "Unknown"
+    ]
+  },
+  {
+    "type": "enum",
+    "name": "ownership",
+    "description": "Ownership of the property. NotOwner if the customer is not an owner at all.",
+    "choices": [
+      "Sole",
+      "Joint",
+      "NotOwner",
+      "Unknown"
+    ]
+  },
+  {
+    "type": "enum",
+    "name": "documents_original",
+    "description": "Whether original property documents are available (with customer, relative or locker = Yes; only copies or lost = No; with bank = WithBank).",
+    "choices": [
+      "Yes",
+      "No",
+      "WithBank",
+      "Unknown"
+    ]
+  },
+  {
+    "type": "number",
+    "name": "loan_amount_lakh",
+    "description": "Final agreed loan amount in lakh (capped at 75 if the customer accepted the cap). 0 if the customer never stated an amount; never assume 75 from the offer pitch."
+  },
+  {
+    "type": "enum",
+    "name": "occupation",
+    "description": "Customer occupation as stated.",
+    "choices": [
+      "Salaried",
+      "Self-employed",
+      "Other",
+      "Unknown"
+    ]
+  },
+  {
+    "type": "enum",
+    "name": "income_mode",
+    "description": "How the customer's MAIN income is received.",
+    "choices": [
+      "Bank",
+      "Cash",
+      "Unknown"
+    ]
+  },
+  {
+    "type": "number",
+    "name": "market_value_lakh",
+    "description": "Customer's estimate of the property's market value, in lakh. Empty if not known."
+  },
+  {
+    "type": "number",
+    "name": "tenure_years",
+    "description": "Final agreed tenure in years (months converted)."
+  },
+  {
+    "type": "string",
+    "name": "callback_time",
+    "description": "If a callback or a time to reach the customer was agreed (CALLBACK or WRONG_PERSON): concrete date and time, e.g. '12 December 2026, 6:00 PM'. Use the date the agent said aloud (kal = next day). Empty otherwise.",
+    "examples": [
+      "11 December 2026, 6:00 PM"
+    ]
+  },
+  {
+    "type": "enum",
+    "name": "language_used",
+    "description": "Main language of the conversation.",
+    "choices": [
+      "English",
+      "Hindi",
+      "Mixed"
+    ]
+  },
+  {
+    "type": "string",
+    "name": "notes",
+    "description": "Anything the senior expert should know that is not captured above: non-standard occupation (retired, NRI), multiple properties, market value below loan amount, customer questions left for the expert, language switch, unclear answers.",
+    "examples": [
+      "Customer is retired, pension in bank. Asked about interest rate."
+    ]
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "_note": "Retell dynamic variables must be strings. 'defaults' are safe test values; override per call. conversation_history and customer_utterance are also covered natively by Retell's transcript, so they can stay as the placeholder defaults on Retell. test_variants are applied with `python scripts/retell_sync.py vars <name>` (voice + live date/time); '_voice_id' keys are not sent as variables.",
+  "defaults": {
+    "company_name": "Aangan Capital",
+    "customer_name": "Rajesh Sharma",
+    "agent_name": "Priya",
+    "agent_gender": "female",
+    "current_date": "10 December 2026",
+    "current_day": "Thursday",
+    "current_time": "11:30 AM",
+    "language_to_speak": "Hindi",
+    "additional_context_from_rag": "TEST CONTEXT ONLY. Product: Loan Against Property (LAP) for existing customers, pre-approved offer up to 75 lakh. Eligible property: residential, commercial or industrial; agricultural land not eligible. Tenure 3 to 15 years. Funds can be used for business expansion, education, medical needs, marriage or other personal needs. Interest rate, processing fee, disbursal timeline and final sanction are shared by the senior loan expert after evaluation.",
+    "conversation_history": "(empty: use the native call transcript)",
+    "customer_utterance": "(empty: use the latest user turn)"
+  },
+  "descriptions": {
+    "company_name": "Brand name used in greeting and pitch",
+    "customer_name": "Name used for the identity check at the start",
+    "agent_name": "Agent's self-introduction name",
+    "agent_gender": "female | male. Strictly drives Hindi verb and adjective gender. Must match the Retell voice",
+    "current_date": "Today's date, used to resolve 'kal', 'parso', weekday names into a concrete callback date",
+    "current_day": "Today's weekday",
+    "current_time": "Local time, used for greeting (morning/afternoon/evening) and relative callback times",
+    "language_to_speak": "English | Hindi. Starting language",
+    "additional_context_from_rag": "Only allowed source of product facts and FAQ answers",
+    "conversation_history": "Call log so far; source of truth for state",
+    "customer_utterance": "Latest speech-to-text transcript; may be wrong"
+  },
+  "test_variants": {
+    "hindi_female": {
+      "agent_name": "Priya",
+      "agent_gender": "female",
+      "language_to_speak": "Hindi",
+      "_voice_id": "11labs-Monika"
+    },
+    "hindi_male": {
+      "agent_name": "Rahul",
+      "agent_gender": "male",
+      "language_to_speak": "Hindi",
+      "_voice_id": "11labs-Amritanshu"
+    },
+    "english_female": {
+      "agent_name": "Priya",
+      "agent_gender": "female",
+      "language_to_speak": "English",
+      "_voice_id": "11labs-Monika"
+    },
+    "english_male": {
+      "agent_name": "Rahul",
+      "agent_gender": "male",
+      "language_to_speak": "English",
+      "_voice_id": "11labs-Amritanshu"
+    }
+  }
+}
